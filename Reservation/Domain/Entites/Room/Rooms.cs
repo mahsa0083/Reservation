@@ -1,4 +1,6 @@
-﻿namespace Reservation.Domain.Entites.Room
+﻿using Reservation.Domain.Entites.Resevation;
+
+namespace Reservation.Domain.Entites.Room
 {
     public class Rooms
     {
@@ -15,9 +17,32 @@
         private Rooms() { }
         public Rooms(int roomNumber, int floor, int roomTypeId, string? description = null)
         {
-            RoomNumber = roomNumber; Floor = floor; RoomTypeId = roomTypeId; Description = description; SetStatus();
+            SetRoomNumber(roomNumber);
+            SetFloor(floor);
+            SetDescriptio( description);
+            SetStatus();
+            Active();
         }
 
+
+        void SetDescriptio(string descriptio)
+        {
+            if (Description.Length <= 10)
+                throw new ArgumentException("توضیحات نمیتواند کمتر از 10 کرکتر باشند");
+            if (Description.Length > 300)
+                throw new ArgumentException("توضیحات نمی تواند بیشتر از 300 کرکتر باشند ");
+            if (String.IsNullOrEmpty(descriptio) || String.IsNullOrWhiteSpace(descriptio))
+                throw new ArgumentException("توضیحات نمی تواند خالی باشند");
+
+            Description = descriptio;   
+        }
+        void SetFloor(int floor)
+        {
+            if (floor <= 0)
+            {
+                Floor = floor;
+            }
+        }
         void SetRoomNumber(int roomNumber)
         {
             if (roomNumber == 0)
@@ -32,6 +57,28 @@
             else
                 Status = RoomsStatus.Available;
                
+        }
+
+        
+       void Active()
+        {
+            IsActive = true;
+        }
+        void Deactive()
+        {
+            IsActive=false;
+        }
+
+        void Update(int roomNumber, int floor, int roomTypeId, bool IsActive, string? description = null )
+        {
+            SetRoomNumber(roomNumber);
+            SetFloor(floor);
+            SetDescriptio(description);
+            SetStatus();
+            if (IsActive == false)
+                Deactive();
+            else
+                Active();
         }
 
     }

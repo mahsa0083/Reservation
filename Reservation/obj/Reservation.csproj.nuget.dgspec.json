@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "G:\\Projects\\Notes\\Reservation\\Reservation\\Reservation.csproj": {}
+    "G:\\Projects\\Reservation\\Reservation\\Reservation.csproj": {}
   },
   "projects": {
-    "G:\\Projects\\Notes\\Reservation\\Reservation\\Reservation.csproj": {
+    "G:\\Projects\\Reservation\\Reservation\\Reservation.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "G:\\Projects\\Notes\\Reservation\\Reservation\\Reservation.csproj",
+        "projectUniqueName": "G:\\Projects\\Reservation\\Reservation\\Reservation.csproj",
         "projectName": "Reservation",
-        "projectPath": "G:\\Projects\\Notes\\Reservation\\Reservation\\Reservation.csproj",
+        "projectPath": "G:\\Projects\\Reservation\\Reservation\\Reservation.csproj",
         "packagesPath": "C:\\Users\\Mirzaei.M\\.nuget\\packages\\",
-        "outputPath": "G:\\Projects\\Notes\\Reservation\\Reservation\\obj\\",
+        "outputPath": "G:\\Projects\\Reservation\\Reservation\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -69,6 +69,12 @@
               "version": "[9.0.11, )"
             },
             "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.11, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.11, )"
             }

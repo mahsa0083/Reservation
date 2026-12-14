@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Reservation.Domain.Entites
+namespace Reservation.Domain.Payment
 {
     public enum PaymentStatus
     {

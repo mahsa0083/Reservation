@@ -1,6 +1,7 @@
+using Reservation.Domain.Entites;
+using Reservation.Domain.User;
 
-
-namespace Reservation.Domain.Entites
+namespace Reservation.Domain.Guest
 {
     public class Guests : Users
     {

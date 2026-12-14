@@ -1,4 +1,8 @@
 using Microsoft.Identity.Client;
+using Reservation.Domain.Entites.Order;
+using Reservation.Domain.Entites.Resevation;
+using Reservation.Domain.Guest;
+using Reservation.Domain.Payment;
 
 namespace Reservation.Domain.Entites
 {

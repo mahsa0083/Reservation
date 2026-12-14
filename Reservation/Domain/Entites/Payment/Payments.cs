@@ -1,6 +1,6 @@
 using Reservation.Domain.Entites;
 
-namespace Reservation.Domain.Payment
+namespace Reservation.Domain.Entites.Payment
 {
     public class Payments
     {

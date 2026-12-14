@@ -1,5 +1,5 @@
 using Reservation.Domain.Entites.Order;
-using Reservation.Domain.User;
+using Reservation.Domain.Entites.User;
 
 namespace Reservation.Domain.Entites.Employees
 {

@@ -1,4 +1,4 @@
-﻿using Reservation.Domain.Option;
+﻿using Reservation.Domain.Entites.Option;
 
 namespace Reservation.Domain.Entites.Order
 {

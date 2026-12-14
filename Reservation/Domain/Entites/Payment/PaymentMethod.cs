@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Reservation.Domain.Payment
+namespace Reservation.Domain.Entites.Payment
 {
     public enum PaymentMethod
     {

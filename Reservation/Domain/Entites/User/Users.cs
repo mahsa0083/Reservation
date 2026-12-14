@@ -1,4 +1,4 @@
-namespace Reservation.Domain.User
+namespace Reservation.Domain.Entites.User
 {
     public class Users
     {

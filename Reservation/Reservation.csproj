@@ -21,7 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Application\" />
+    <Folder Include="Application\Services\Guests\Commanders\" />
+    <Folder Include="Application\Services\Guests\Contracts\" />
+    <Folder Include="Application\Services\Guests\Quesries\" />
     <Folder Include="Infras\" />
   </ItemGroup>
 

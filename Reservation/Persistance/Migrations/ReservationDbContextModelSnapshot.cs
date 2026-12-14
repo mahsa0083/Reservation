@@ -22,7 +22,7 @@ namespace Reservation.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Options", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Order.OrderItems", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -30,34 +30,8 @@ namespace Reservation.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Description")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<bool>("IsActive")
+                    b.Property<bool>("IsDelete")
                         .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(120)
-                        .HasColumnType("nvarchar(120)");
-
-                    b.Property<decimal>("UnitPrice")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Options", (string)null);
-                });
-
-            modelBuilder.Entity("Reservation.Domain.Entites.OrderItems", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("OptionId")
                         .HasColumnType("int");
@@ -81,7 +55,7 @@ namespace Reservation.Migrations
                     b.ToTable("OrderItems", (string)null);
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Orders", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Order.Orders", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -112,69 +86,6 @@ namespace Reservation.Migrations
                     b.HasIndex("ReservationId");
 
                     b.ToTable("Orders", (string)null);
-                });
-
-            modelBuilder.Entity("Reservation.Domain.Entites.Payments", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("Amount")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("Method")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("PaidAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("ReservationId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<string>("TrackingCode")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ReservationId");
-
-                    b.ToTable("Payments", (string)null);
-                });
-
-            modelBuilder.Entity("Reservation.Domain.Entites.ReservationRooms", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("PricePerNight")
-                        .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("ReservationId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("RoomId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("RoomId");
-
-                    b.HasIndex("ReservationId", "RoomId")
-                        .IsUnique();
-
-                    b.ToTable("ReservationRooms", (string)null);
                 });
 
             modelBuilder.Entity("Reservation.Domain.Entites.Reservations", b =>
@@ -234,7 +145,35 @@ namespace Reservation.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.RoomTypes", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Resevation.ReservationRooms", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("PricePerNight")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ReservationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RoomId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoomId");
+
+                    b.HasIndex("ReservationId", "RoomId")
+                        .IsUnique();
+
+                    b.ToTable("ReservationRooms", (string)null);
+                });
+
+            modelBuilder.Entity("Reservation.Domain.Entites.Room.RoomTypes", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -266,7 +205,7 @@ namespace Reservation.Migrations
                     b.ToTable("RoomTypes", (string)null);
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Rooms", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Room.Rooms", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -283,12 +222,14 @@ namespace Reservation.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
-                    b.Property<string>("RoomNumber")
-                        .IsRequired()
+                    b.Property<int>("RoomNumber")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                        .HasColumnType("int");
 
                     b.Property<int>("RoomTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -301,7 +242,74 @@ namespace Reservation.Migrations
                     b.ToTable("Rooms", (string)null);
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Users", b =>
+            modelBuilder.Entity("Reservation.Domain.Option.Options", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Options", (string)null);
+                });
+
+            modelBuilder.Entity("Reservation.Domain.Payment.Payments", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Method")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PaidAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ReservationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TrackingCode")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReservationId");
+
+                    b.ToTable("Payments", (string)null);
+                });
+
+            modelBuilder.Entity("Reservation.Domain.User.Users", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -313,6 +321,12 @@ namespace Reservation.Migrations
                         .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("IaDelete")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Lastname")
                         .IsRequired()
@@ -346,12 +360,12 @@ namespace Reservation.Migrations
 
             modelBuilder.Entity("Reservation.Domain.Entites.Employees.Employees", b =>
                 {
-                    b.HasBaseType("Reservation.Domain.Entites.Users");
+                    b.HasBaseType("Reservation.Domain.User.Users");
 
                     b.Property<int>("EducationType")
                         .HasColumnType("int");
 
-                    b.Property<bool>("IsActive")
+                    b.Property<bool>("IsDelete")
                         .HasColumnType("bit");
 
                     b.Property<string>("PersonnelCode")
@@ -369,9 +383,9 @@ namespace Reservation.Migrations
                     b.ToTable("Employees", (string)null);
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Guests", b =>
+            modelBuilder.Entity("Reservation.Domain.Guest.Guests", b =>
                 {
-                    b.HasBaseType("Reservation.Domain.Entites.Users");
+                    b.HasBaseType("Reservation.Domain.User.Users");
 
                     b.Property<DateTime?>("BirthDate")
                         .HasColumnType("datetime2");
@@ -387,15 +401,15 @@ namespace Reservation.Migrations
                     b.ToTable("Guests", (string)null);
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.OrderItems", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Order.OrderItems", b =>
                 {
-                    b.HasOne("Reservation.Domain.Entites.Options", "Option")
+                    b.HasOne("Reservation.Domain.Option.Options", "Option")
                         .WithMany("OrderItems")
                         .HasForeignKey("OptionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Reservation.Domain.Entites.Orders", "Order")
+                    b.HasOne("Reservation.Domain.Entites.Order.Orders", "Order")
                         .WithMany("Items")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -406,7 +420,7 @@ namespace Reservation.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Orders", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Order.Orders", b =>
                 {
                     b.HasOne("Reservation.Domain.Entites.Employees.Employees", "Employee")
                         .WithMany("RegisteredOrders")
@@ -424,36 +438,6 @@ namespace Reservation.Migrations
                     b.Navigation("Reservation");
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Payments", b =>
-                {
-                    b.HasOne("Reservation.Domain.Entites.Reservations", "Reservation")
-                        .WithMany("Payments")
-                        .HasForeignKey("ReservationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Reservation");
-                });
-
-            modelBuilder.Entity("Reservation.Domain.Entites.ReservationRooms", b =>
-                {
-                    b.HasOne("Reservation.Domain.Entites.Reservations", "Reservation")
-                        .WithMany("ReservationRooms")
-                        .HasForeignKey("ReservationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Reservation.Domain.Entites.Rooms", "Room")
-                        .WithMany("ReservationRooms")
-                        .HasForeignKey("RoomId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Reservation");
-
-                    b.Navigation("Room");
-                });
-
             modelBuilder.Entity("Reservation.Domain.Entites.Reservations", b =>
                 {
                     b.HasOne("Reservation.Domain.Entites.Employees.Employees", "Employee")
@@ -461,7 +445,7 @@ namespace Reservation.Migrations
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Reservation.Domain.Entites.Guests", "Guest")
+                    b.HasOne("Reservation.Domain.Guest.Guests", "Guest")
                         .WithMany("Reservations")
                         .HasForeignKey("GuestId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -472,9 +456,28 @@ namespace Reservation.Migrations
                     b.Navigation("Guest");
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Rooms", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Resevation.ReservationRooms", b =>
                 {
-                    b.HasOne("Reservation.Domain.Entites.RoomTypes", "RoomType")
+                    b.HasOne("Reservation.Domain.Entites.Reservations", "Reservation")
+                        .WithMany("ReservationRooms")
+                        .HasForeignKey("ReservationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Reservation.Domain.Entites.Room.Rooms", "Room")
+                        .WithMany("ReservationRooms")
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Reservation");
+
+                    b.Navigation("Room");
+                });
+
+            modelBuilder.Entity("Reservation.Domain.Entites.Room.Rooms", b =>
+                {
+                    b.HasOne("Reservation.Domain.Entites.Room.RoomTypes", "RoomType")
                         .WithMany("Rooms")
                         .HasForeignKey("RoomTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -483,30 +486,36 @@ namespace Reservation.Migrations
                     b.Navigation("RoomType");
                 });
 
+            modelBuilder.Entity("Reservation.Domain.Payment.Payments", b =>
+                {
+                    b.HasOne("Reservation.Domain.Entites.Reservations", "Reservation")
+                        .WithMany("Payments")
+                        .HasForeignKey("ReservationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Reservation");
+                });
+
             modelBuilder.Entity("Reservation.Domain.Entites.Employees.Employees", b =>
                 {
-                    b.HasOne("Reservation.Domain.Entites.Users", null)
+                    b.HasOne("Reservation.Domain.User.Users", null)
                         .WithOne()
                         .HasForeignKey("Reservation.Domain.Entites.Employees.Employees", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Guests", b =>
+            modelBuilder.Entity("Reservation.Domain.Guest.Guests", b =>
                 {
-                    b.HasOne("Reservation.Domain.Entites.Users", null)
+                    b.HasOne("Reservation.Domain.User.Users", null)
                         .WithOne()
-                        .HasForeignKey("Reservation.Domain.Entites.Guests", "Id")
+                        .HasForeignKey("Reservation.Domain.Guest.Guests", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Options", b =>
-                {
-                    b.Navigation("OrderItems");
-                });
-
-            modelBuilder.Entity("Reservation.Domain.Entites.Orders", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Order.Orders", b =>
                 {
                     b.Navigation("Items");
                 });
@@ -520,14 +529,19 @@ namespace Reservation.Migrations
                     b.Navigation("ReservationRooms");
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.RoomTypes", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Room.RoomTypes", b =>
                 {
                     b.Navigation("Rooms");
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Rooms", b =>
+            modelBuilder.Entity("Reservation.Domain.Entites.Room.Rooms", b =>
                 {
                     b.Navigation("ReservationRooms");
+                });
+
+            modelBuilder.Entity("Reservation.Domain.Option.Options", b =>
+                {
+                    b.Navigation("OrderItems");
                 });
 
             modelBuilder.Entity("Reservation.Domain.Entites.Employees.Employees", b =>
@@ -537,7 +551,7 @@ namespace Reservation.Migrations
                     b.Navigation("RegisteredReservations");
                 });
 
-            modelBuilder.Entity("Reservation.Domain.Entites.Guests", b =>
+            modelBuilder.Entity("Reservation.Domain.Guest.Guests", b =>
                 {
                     b.Navigation("Reservations");
                 });

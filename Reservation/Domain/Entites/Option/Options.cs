@@ -2,7 +2,7 @@
 using Reservation.Domain.Entites.Order;
 using System.Globalization;
 
-namespace Reservation.Domain.Option
+namespace Reservation.Domain.Entites.Option
 {
     public class Options
     {

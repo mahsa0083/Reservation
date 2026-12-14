@@ -1,13 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Reservation.Domain.Entites;
 using Reservation.Domain.Entites.Employees;
+using Reservation.Domain.Entites.Guest;
+using Reservation.Domain.Entites.Option;
 using Reservation.Domain.Entites.Order;
+using Reservation.Domain.Entites.Payment;
 using Reservation.Domain.Entites.Resevation;
 using Reservation.Domain.Entites.Room;
-using Reservation.Domain.Guest;
-using Reservation.Domain.Option;
-using Reservation.Domain.Payment;
-using Reservation.Domain.User;
+using Reservation.Domain.Entites.User;
 
 namespace Reservation.Persistance
 {

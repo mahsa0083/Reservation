@@ -329,4 +329,3 @@ G:\Projects\Reservation\Reservation\obj\Debug\net9.0\refint\Reservation.dll
 G:\Projects\Reservation\Reservation\obj\Debug\net9.0\Reservation.pdb
 G:\Projects\Reservation\Reservation\obj\Debug\net9.0\Reservation.genruntimeconfig.cache
 G:\Projects\Reservation\Reservation\obj\Debug\net9.0\ref\Reservation.dll
-G:\Projects\Reservation\Reservation\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
